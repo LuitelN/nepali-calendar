@@ -1,7 +1,9 @@
 import { bsDateFor, getYearNumbers, shiftMonth, todayInKathmandu } from "./calendar.js";
 import { years } from "./data/years.js";
 import { holidayDataByYear } from "./data/holidays/index.js";
-import { populateSelectors, renderMonth, renderWeekdays } from "./ui.js";
+import { findHistory } from "./history.js";
+import { setupThemeToggle } from "./theme.js";
+import { populateSelectors, renderHistory, renderMonth, renderWeekdays } from "./ui.js";
 
 const state = { year: getYearNumbers(years).at(-1), month: 0 };
 
@@ -35,6 +37,15 @@ function moveMonth(offset) {
   renderCurrentMonth();
 }
 
+async function showHistory() {
+  const today = bsDateFor(todayInKathmandu(), years);
+  if (!today) return;
+  // Loaded separately so the event list does not delay the calendar.
+  const { default: historyData } = await import("./data/history.js");
+  renderHistory(findHistory(historyData, today));
+}
+
+setupThemeToggle();
 populateSelectors(years);
 renderWeekdays();
 document.getElementById("previous").addEventListener("click", () => moveMonth(-1));
@@ -50,3 +61,4 @@ document.getElementById("month-select").addEventListener("change", event => {
 });
 
 selectToday();
+showHistory();

@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>नेपाली पात्रो · Nepali Calendar</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -19,6 +29,7 @@
         <button class="nav-button" id="previous" type="button" aria-label="Previous month">‹</button>
         <button class="today-button" id="go-today" type="button">Today</button>
         <button class="nav-button" id="next" type="button" aria-label="Next month">›</button>
+        <button class="nav-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">◐</button>
       </nav>
     </header>
 
@@ -31,6 +42,12 @@
         <div class="weekdays" id="weekdays" role="row"></div>
         <div class="grid" id="calendar-grid" role="rowgroup"></div>
       </div>
+    </section>
+
+    <section class="history-section" id="history" aria-labelledby="history-title" hidden>
+      <h2 id="history-title">नेपाली इतिहासमा आज <span lang="en">· Today in Nepali History</span></h2>
+      <p class="history-note" id="history-note">आजको मितिमा घटना भेटिएन; यसअघिको नजिकको घटना। <span lang="en">No event found for today; showing the nearest earlier date.</span></p>
+      <ul class="history-list" id="history-list"></ul>
     </section>
 
     <section class="holiday-section" aria-labelledby="holiday-title">
