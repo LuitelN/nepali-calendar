@@ -1,0 +1,98 @@
+# Nepali Calendar
+
+## Purpose
+
+This project is a small, static Bikram Sambat calendar. It displays Nepali dates alongside Gregorian dates and requires no account or application server.
+
+## Features
+
+- Month grids run Sunday through Saturday and use Nepali month and weekday names.
+- Year and month selectors, previous/next navigation, and a Today control.
+- Today is determined in the Asia/Kathmandu time zone.
+- Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
+- Dated 2083 BS government holidays are listed by month. Limited-scope holidays include an applicability note.
+- Tithis are calculated for Kathmandu sunrise using Astronomy Engine.
+- The calendar supports BS 2059 through BS 2083.
+
+## Project structure
+
+```text
+index.html
+css/
+  styles.css
+js/
+  calendar.js
+  config.js
+  main.js
+  tithi.js
+  ui.js
+  data/
+    years.js
+    holidays/
+      index.js
+      2083.js
+tests/
+  calendar.test.js
+package.json
+README.md
+```
+
+`calendar.js` contains UTC-based date conversion and navigation without DOM access. `ui.js` renders the calendar, `main.js` connects controls and data, and `tithi.js` calculates lunar tithis. Calendar names, location, and weekly holidays are in `config.js`. Year lengths and holiday entries are data modules.
+
+## Run locally
+
+Serve this directory over HTTP so the browser can load JavaScript modules and optional holiday files:
+
+```sh
+python -m http.server 8000
+```
+
+Open <http://localhost:8000>. The project has no build step or npm runtime dependencies.
+
+Run the Node.js built-in test runner with:
+
+```sh
+npm test
+```
+
+Node.js with ES module and `node:test` support is required.
+
+## Add a year
+
+Add a property to `js/data/years.js` using the BS year as its key:
+
+```js
+2084: {
+  newYear: "2027-04-14",
+  days: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30]
+}
+```
+
+Use the published English date of 1 Baisakh and exactly twelve published month lengths. Keep the entries sorted by year. The selectors, date conversion, and month navigation read the data table automatically. Tests check the number and range of month lengths and continuity between adjacent years.
+
+## Add holidays
+
+Create `js/data/holidays/<year>.js` and export a default object. Register that object in `js/data/holidays/index.js` under its year. Keys are `<zero-based-month-index>-<BS-day>`; values are arrays of holiday objects:
+
+```js
+export default {
+  "0-1": [{ name: "New Year", nameNe: "नयाँ वर्ष" }],
+  "4-13": [{ name: "Gai Jatra", nameNe: "गाईजात्रा", who: "Kathmandu Valley and Newar community" }]
+};
+```
+
+The `who` field is optional. Its presence labels the holiday as limited-scope instead of making the date a full public holiday. No holiday file is required for a year with only weekly holidays. Registering a new file changes only the data registry, not rendering or calendar logic.
+
+## Data sources and validation
+
+Month lengths were taken from the maintained [`@sbmdkl/nepali-date-converter` dataset](https://github.com/sbmdkl/nepali-date-converter/blob/143121857b31822ddbc8bf50cdd918b79e267a96/src/config.ts) and compared year by year for 2059–2083 with [`@remotemerge/nepali-date-converter`](https://github.com/remotemerge/nepali-date-converter/blob/a06a9d8636006d535e1ccd2c87087f511f3034bc/src/years.ts). The two tables have no month-length differences in that range. The English start dates are derived from those lengths, anchored at 1 Baisakh 2083 = 2026-04-14, as listed in the [Ministry of Home Affairs 2083 holiday notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Every year's end was checked against the following year's start; the 2083 data ends at the expected 2084 start, 2027-04-14.
+
+The 2083 holiday file is based on the [Ministry of Home Affairs notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Undated holidays in that notice are not assigned dates here.
+
+## Limitations
+
+Tithis are calculated from the Moon's phase at Kathmandu sunrise with Astronomy Engine 2.1.19. They have not been verified against an official patro and can differ from printed calendars. The astronomy library is loaded from jsDelivr, so tithi output requires an internet connection. Years after 2083 and holidays outside 2083 are not included.
+
+## Deployment
+
+Deploy this directory as a static site on Vercel. Select no framework, use no build command, and set the output directory to `.`. Keep the directory structure intact so module imports and stylesheet links resolve correctly.
