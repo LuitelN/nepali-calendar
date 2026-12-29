@@ -7,6 +7,30 @@
   --line: #e7e5df;
   --red: #c33b35;
   --blue: #4774c5;
+  --hover: #f3f2ee;
+  --focus: #9db8ec;
+  --header: #fdfcf9;
+  --empty: #fdfcfb;
+  --today: #f5f7fc;
+  --note: #8a8d91;
+  --link: #526e9e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17181a;
+  --surface: #1f2123;
+  --ink: #e6e4df;
+  --muted: #a0a3a8;
+  --line: #34373a;
+  --red: #f0857e;
+  --hover: #2a2d30;
+  --focus: #5b7fc4;
+  --header: #1b1d1f;
+  --empty: #1b1d1f;
+  --today: #232a37;
+  --note: #93969b;
+  --link: #9ab6e8;
 }
 
 * { box-sizing: border-box; }
@@ -54,8 +78,8 @@ button, select {
 }
 
 button { cursor: pointer; }
-button:hover:not(:disabled), select:hover { background: #f3f2ee; }
-button:focus-visible, select:focus-visible { outline: 3px solid #9db8ec; outline-offset: 2px; }
+button:hover:not(:disabled), select:hover { background: var(--hover); }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 button:disabled { opacity: .42; cursor: default; }
 
 select {
@@ -122,7 +146,7 @@ h1 {
 
 .weekdays {
   border-bottom: 1px solid var(--line);
-  background: #fdfcf9;
+  background: var(--header);
 }
 
 .weekday {
@@ -146,9 +170,9 @@ h1 {
 
 .day:nth-child(7n) { border-right: 0; }
 .day:nth-last-child(-n + 7) { border-bottom: 0; }
-.day.empty { background: #fdfcfb; }
+.day.empty { background: var(--empty); }
 .day.weekend .bs-date, .day.public-holiday .bs-date { color: var(--red); }
-.day.today { background: #f5f7fc; }
+.day.today { background: var(--today); }
 
 .english-date {
   display: flex;
@@ -162,7 +186,7 @@ h1 {
 }
 
 .month-hint {
-  color: #777b80;
+  color: var(--muted);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -199,14 +223,35 @@ h1 {
   line-height: 1.35;
 }
 
-.holiday-label.limited { color: #777b80; }
+.holiday-label.limited { color: var(--muted); }
 
-.holiday-section { margin-top: 27px; }
+.history-section, .holiday-section { margin-top: 27px; }
 
-.holiday-section h2 {
+.history-section h2, .holiday-section h2 {
   margin: 0 0 12px;
   font-size: 18px;
   font-weight: 650;
+}
+
+.history-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list, .history-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.history-note { margin: 0 0 8px; font-size: 11px; }
+
+.history-list time {
+  margin-right: 6px;
+  color: var(--ink);
 }
 
 .holiday-list {
@@ -233,7 +278,7 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.holiday-list .limited-note { color: #8a8d91; }
+.holiday-list .limited-note { color: var(--note); }
 
 .footnote {
   margin: 19px 0 0;
@@ -242,7 +287,7 @@ h1 {
   line-height: 1.6;
 }
 
-.footnote a { color: #526e9e; }
+.footnote a, .history-list a { color: var(--link); }
 
 @media (max-width: 900px) {
   .topbar { align-items: flex-start; }
@@ -252,7 +297,8 @@ h1 {
 
 @media (max-width: 680px) {
   .page { width: min(100% - 24px, 560px); margin: 20px auto 40px; }
-  .topbar { display: block; margin-bottom: 19px; }
+  .topbar { position: relative; display: block; margin-bottom: 19px; }
+  #theme-toggle { position: absolute; top: -14px; right: 0; }
   .controls { justify-content: flex-start; margin-top: 12px; }
   .controls select { max-width: 160px; }
   .heading { display: block; margin-bottom: 16px; }
@@ -265,7 +311,7 @@ h1 {
   .tithi { display: none; }
   .holiday-label { display: none; }
   .holiday-list { grid-template-columns: 1fr; gap: 5px; }
-  .holiday-section h2 { font-size: 16px; }
+  .history-section h2, .holiday-section h2 { font-size: 16px; }
   .brand { font-size: 11px; }
 }
 

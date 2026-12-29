@@ -12,6 +12,8 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 - Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
 - Dated 2083 BS government holidays are listed by month. Limited-scope holidays include an applicability note.
 - Tithis are calculated for Kathmandu sunrise using Astronomy Engine.
+- A dark mode toggle that follows the system setting until used, then remembers the choice.
+- "Today in Nepali History" shows events from the same BS month and day, in Nepali and English.
 - The calendar supports BS 2059 through BS 2083.
 
 ## Project structure
@@ -23,16 +25,20 @@ css/
 js/
   calendar.js
   config.js
+  history.js
   main.js
+  theme.js
   tithi.js
   ui.js
   data/
+    history.js
     years.js
     holidays/
       index.js
       2083.js
 tests/
   calendar.test.js
+  history.test.js
 package.json
 README.md
 ```
@@ -88,6 +94,20 @@ The `who` field is optional. Its presence labels the holiday as limited-scope in
 Month lengths were taken from the maintained [`@sbmdkl/nepali-date-converter` dataset](https://github.com/sbmdkl/nepali-date-converter/blob/143121857b31822ddbc8bf50cdd918b79e267a96/src/config.ts) and compared year by year for 2059–2083 with [`@remotemerge/nepali-date-converter`](https://github.com/remotemerge/nepali-date-converter/blob/a06a9d8636006d535e1ccd2c87087f511f3034bc/src/years.ts). The two tables have no month-length differences in that range. The English start dates are derived from those lengths, anchored at 1 Baisakh 2083 = 2026-04-14, as listed in the [Ministry of Home Affairs 2083 holiday notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Every year's end was checked against the following year's start; the 2083 data ends at the expected 2084 start, 2027-04-14.
 
 The 2083 holiday file is based on the [Ministry of Home Affairs notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Undated holidays in that notice are not assigned dates here.
+
+## History events
+
+`js/data/history.js` lists events under the same `<zero-based-month-index>-<BS-day>` keys as the holiday files:
+
+```js
+"0-12": [
+  { year: 2072, date: "2015-04-25", name: "An earthquake struck Gorkha.", nameNe: "गोरखामा भूकम्प गयो।", url: "https://…" }
+]
+```
+
+`year` is the BS year, `date` the Gregorian date, and `url` the source. Every entry for the day is shown. If a day has none, the nearest earlier day of the BS year is shown with a note.
+
+Nearly all entries cite English Wikipedia; the executions of the 1941 martyrs cite the Kathmandu Post, and King Birendra's birth cites College NP. Each cited Wikipedia article was checked for the event's date. Gregorian dates were converted with the month lengths described above, extended back to BS 1975 with the second dataset. For events before that, and for the 1941 martyrs, the BS date is the one published in a source. Some birth and death dates are disputed, and dates in BS 1981, 1991 and 1998 could be off by one day because the two datasets differ slightly there. The Nepali text has not been professionally proofread.
 
 ## Limitations
 

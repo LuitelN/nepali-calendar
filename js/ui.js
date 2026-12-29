@@ -105,6 +105,20 @@ function renderHolidayList(holidayData, month, year) {
     : "<li>यो महिनाका लागि सूचीबद्ध सरकारी बिदा छैन।</li>";
 }
 
+export function renderHistory(history) {
+  document.getElementById("history").hidden = !history;
+  if (!history) return;
+
+  const { month, day, entries, isToday } = history;
+  document.getElementById("history-note").hidden = isToday;
+  document.getElementById("history-list").innerHTML = entries.map(entry => {
+    const date = new Date(`${entry.date}T00:00:00Z`);
+    return `<li><div><time datetime="${entry.date}">${toDevanagari(day)} ${MONTHS[month].ne} ${toDevanagari(entry.year)}</time> ${entry.nameNe}</div>` +
+      `<div lang="en"><time datetime="${entry.date}">${formatEnglishDate(date)} ${date.getUTCFullYear()}</time> ${entry.name} ` +
+      `<a href="${entry.url}" target="_blank" rel="noreferrer">Source</a></div></li>`;
+  }).join("");
+}
+
 function updateNavigation(year, month, years) {
   const yearNumbers = getYearNumbers(years);
   document.getElementById("previous").disabled = year === yearNumbers[0] && month === 0;
