@@ -8,7 +8,8 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 
 - Month grids run Sunday through Saturday and use Nepali month and weekday names.
 - Year and month selectors, previous/next navigation, and a Today control.
-- Today is determined in the Asia/Kathmandu time zone.
+- Today is determined in the Asia/Kathmandu time zone, and the highlighted day changes at midnight there.
+- A live clock shows Nepal Time (GMT+5:45) with seconds, taken from the device clock.
 - Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
 - Dated 2083 BS government holidays are listed by month. Limited-scope holidays include an applicability note.
 - Tithis are calculated for Kathmandu sunrise using Astronomy Engine.
