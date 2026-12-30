@@ -9,11 +9,11 @@ export function trackReads(list, onRead, page = document) {
   let hiddenAt = 0;
   let timer;
 
-  const onClick = event => {
+  const onClick = (event) => {
     const opensLink = event.type === "click" || event.button === 1;
     if (opensLink && event.target.closest("a")) awaitingRead = true;
   };
-  const finish = isRead => {
+  const finish = (isRead) => {
     clearTimeout(timer);
     awaitingRead = false;
     if (isRead) onRead();
@@ -35,7 +35,9 @@ export function trackReads(list, onRead, page = document) {
 
 async function showVisitCount(site) {
   try {
-    const response = await fetch(`${site}/counter/${encodeURIComponent("/")}.json`);
+    const response = await fetch(
+      `${site}/counter/${encodeURIComponent("/")}.json`,
+    );
     if (!response.ok) return;
     const { count } = await response.json();
     const element = document.getElementById("visit-count");
@@ -51,8 +53,12 @@ export function setupAnalytics() {
   const site = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
 
   const script = document.createElement("script");
-  script.src = "https://gc.zgo.at/count.v5.js";
-  script.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+  script.src = new URL(
+    "./vendor/goatcounter-count.v5.js",
+    import.meta.url,
+  ).href;
+  script.integrity =
+    "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
   script.crossOrigin = "anonymous";
   script.dataset.goatcounter = `${site}/count`;
   // One path for every visit; otherwise shared links with ?fbclid=… are listed separately.
@@ -61,9 +67,11 @@ export function setupAnalytics() {
   showVisitCount(site);
 
   // window.goatcounter is missing when an ad blocker stops the script.
-  trackReads(document.getElementById("history-list"), () => window.goatcounter?.count?.({
-    path: "history-read",
-    title: "Read a history source",
-    event: true
-  }));
+  trackReads(document.getElementById("history-list"), () =>
+    window.goatcounter?.count?.({
+      path: "history-read",
+      title: "Read a history source",
+      event: true,
+    }),
+  );
 }
