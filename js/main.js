@@ -1,3 +1,4 @@
+import { setupAnalytics } from "./analytics.js";
 import { bsDateFor, getYearNumbers, shiftMonth, todayInKathmandu } from "./calendar.js";
 import { years } from "./data/years.js";
 import { holidayDataByYear } from "./data/holidays/index.js";
@@ -62,3 +63,4 @@ document.getElementById("month-select").addEventListener("change", event => {
 
 selectToday();
 showHistory();
+setupAnalytics();

@@ -27,6 +27,9 @@ export const WEEKLY_HOLIDAYS = [0, 6];
 export const TIME_ZONE = "Asia/Kathmandu";
 export const KATHMANDU = { latitude: 27.7172, longitude: 85.324 };
 
+// The "mysite" in mysite.goatcounter.com. Analytics stay off while this is empty.
+export const GOATCOUNTER_CODE = "";
+
 export const TITHIS = [
   "",
   "प्रतिपदा",
