@@ -15,6 +15,7 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 - The app shell, calendar data, theme toggle, and astronomy runtime are available offline after the first visit.
 - A dark mode toggle that follows the system setting until used, then remembers the choice.
 - "Today in Nepali History" shows events from the same BS month and day, in Nepali and English.
+- Optional, cookie-free analytics count visits and history sources read, and show the number of visits in the footer.
 - The calendar supports BS 2059 through BS 2083.
 
 ## Project structure
@@ -41,6 +42,8 @@ js/
   vendor/
     astronomy.browser.min.js
     astronomy-engine.LICENSE
+    goatcounter-count.v5.js
+    goatcounter-count.LICENSE
     nepali-theme-toggle.js
     nepali-theme-toggle.LICENSE
   data/
@@ -50,6 +53,7 @@ js/
       index.js
       2083.js
 tests/
+  analytics.test.js
   calendar.test.js
   history.test.js
 manifest.webmanifest
@@ -134,9 +138,28 @@ Nearly all entries cite English Wikipedia; the executions of the 1941 martyrs ci
 
 ## Offline support and cache updates
 
-The service worker uses a cache-first strategy and preloads the local app files, calendar data, theme toggle, Astronomy Engine, and app icons. Online links to external sources still require a network connection.
+The service worker uses a cache-first strategy and preloads the local app files, calendar data, theme toggle, GoatCounter client, Astronomy Engine, and app icons. Online links and live analytics counters still require a network connection.
 
 Whenever a file listed in `sw.js` changes, bump `CACHE_NAME` (for example, from `nepali-calendar-v1` to `nepali-calendar-v2`) so returning users receive the updated files. Activation removes only older caches whose names start with `nepali-calendar-`.
+
+## Analytics
+
+Analytics use [GoatCounter](https://www.goatcounter.com), which sets no cookies. To turn them on, create a GoatCounter site and put its code in `js/config.js`:
+
+```js
+export const GOATCOUNTER_CODE = "mysite"; // for mysite.goatcounter.com
+```
+
+To show the number of visits in the footer, also turn on "Allow adding visitor counts on your website" in the GoatCounter settings. The number is public and can be up to four hours old. It stays hidden until there is a count to show.
+
+The dashboard lists two rows:
+
+- `/` is the number of visits.
+- `history-read` is the number of people who opened a history source and read it for at least five seconds.
+
+GoatCounter counts a visitor once per row in any eight hours, so reloads and further sources do not add to the totals. Visits from localhost are ignored. To exclude your own browser, open the site once with `#toggle-goatcounter` at the end of the address.
+
+Sources open on other websites, where reading time cannot be measured. A read is counted when the calendar tab stays hidden for five seconds after a source is clicked, so switching to an unrelated tab also counts. Some phones suspend hidden tabs; the read is then counted when the visitor returns to the calendar. Ad blockers can hide both counts.
 
 ## Limitations
 

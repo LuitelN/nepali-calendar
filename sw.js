@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepali-calendar-v5";
+const CACHE_NAME = "nepali-calendar-v7";
 const CACHE_PREFIX = "nepali-calendar-";
 const APP_ASSETS = [
   "./",
@@ -7,6 +7,7 @@ const APP_ASSETS = [
   "./manifest.webmanifest",
   "./css/styles.css",
   "./js/calendar.js",
+  "./js/analytics.js",
   "./js/config.js",
   "./js/history.js",
   "./js/main.js",
@@ -21,6 +22,8 @@ const APP_ASSETS = [
   "./js/vendor/astronomy-engine.LICENSE",
   "./js/vendor/nepali-theme-toggle.js",
   "./js/vendor/nepali-theme-toggle.LICENSE",
+  "./js/vendor/goatcounter-count.v5.js",
+  "./js/vendor/goatcounter-count.LICENSE",
   "./icons/favicon.ico",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
