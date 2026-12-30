@@ -7,7 +7,9 @@ import {
   getYearDays,
   getYearNumbers,
   isoDate,
-  shiftMonth
+  shiftMonth,
+  timeInKathmandu,
+  todayInKathmandu
 } from "../js/calendar.js";
 import { years } from "../js/data/years.js";
 
@@ -60,4 +62,16 @@ test("month navigation crosses year boundaries and stops at supported limits", (
   assert.deepEqual(shiftMonth(2083, 0, -1), { year: 2082, month: 11 });
   assert.equal(shiftMonth(2059, 0, -1), null);
   assert.equal(shiftMonth(2083, 11, 1), null);
+});
+
+test("the clock is 5:45 ahead of UTC and rolls over with the date", () => {
+  // Some Intl versions put a narrow no-break space before AM and PM.
+  const at = iso => {
+    const now = new Date(iso);
+    return `${isoDate(todayInKathmandu(now))} ${timeInKathmandu(now).replace(/\s/g, " ")}`;
+  };
+  assert.equal(at("2026-12-30T00:00:00Z"), "2026-12-30 5:45:00 AM");
+  assert.equal(at("2026-12-30T06:15:09Z"), "2026-12-30 12:00:09 PM");
+  assert.equal(at("2026-12-30T18:14:59Z"), "2026-12-30 11:59:59 PM");
+  assert.equal(at("2026-12-30T18:15:00Z"), "2026-12-31 12:00:00 AM");
 });

@@ -141,11 +141,27 @@ h1 {
   letter-spacing: -0.035em;
 }
 
-.date-range {
-  color: var(--muted);
-  font-size: 14px;
+.heading-aside {
   padding-bottom: 5px;
+  color: var(--muted);
   text-align: right;
+}
+
+.clock-time {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.date-range {
+  margin-top: 2px;
+  font-size: 14px;
 }
 
 .calendar {
@@ -435,13 +451,18 @@ h1 {
     padding-inline: 5px;
   }
   .heading {
-    display: block;
     margin-bottom: 16px;
   }
-  .date-range {
-    margin-top: 4px;
+  .heading-aside {
     padding: 0;
-    text-align: left;
+  }
+  .clock-label {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+  }
+  .date-range {
+    font-size: 12px;
   }
   .day {
     min-height: 86px;
