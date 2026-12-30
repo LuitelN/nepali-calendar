@@ -12,6 +12,7 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 - Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
 - Dated 2083 BS government holidays are listed by month. Limited-scope holidays include an applicability note.
 - Tithis are calculated for Kathmandu sunrise using Astronomy Engine.
+- The app shell, calendar data, theme toggle, and astronomy runtime are available offline after the first visit.
 - A dark mode toggle that follows the system setting until used, then remembers the choice.
 - "Today in Nepali History" shows events from the same BS month and day, in Nepali and English.
 - The calendar supports BS 2059 through BS 2083.
@@ -22,6 +23,13 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 index.html
 css/
   styles.css
+icons/
+  app-icon-source.png
+  apple-touch-icon.png
+  favicon.ico
+  icon-192.png
+  icon-512.png
+  icon-maskable-512.png
 js/
   calendar.js
   config.js
@@ -31,6 +39,8 @@ js/
   tithi.js
   ui.js
   vendor/
+    astronomy.browser.min.js
+    astronomy-engine.LICENSE
     nepali-theme-toggle.js
     nepali-theme-toggle.LICENSE
   data/
@@ -42,7 +52,9 @@ js/
 tests/
   calendar.test.js
   history.test.js
+manifest.webmanifest
 package.json
+sw.js
 README.md
 ```
 
@@ -58,7 +70,7 @@ Serve this directory over HTTP so the browser can load JavaScript modules and op
 python -m http.server 8000
 ```
 
-Open <http://localhost:8000>. The project has no build step or npm runtime dependencies.
+Open <http://localhost:8000>. The project has no build step or npm runtime dependencies. The service worker precaches the app shell and data on its first successful load.
 
 Run the Node.js built-in test runner with:
 
@@ -120,9 +132,15 @@ The 2083 holiday file is based on the [Ministry of Home Affairs notice](https://
 
 Nearly all entries cite English Wikipedia; the executions of the 1941 martyrs cite the Kathmandu Post, and King Birendra's birth cites College NP. Each cited Wikipedia article was checked for the event's date. Gregorian dates were converted with the month lengths described above, extended back to BS 1975 with the second dataset. For events before that, and for the 1941 martyrs, the BS date is the one published in a source. Some birth and death dates are disputed, and dates in BS 1981, 1991 and 1998 could be off by one day because the two datasets differ slightly there. The Nepali text has not been professionally proofread.
 
+## Offline support and cache updates
+
+The service worker uses a cache-first strategy and preloads the local app files, calendar data, theme toggle, Astronomy Engine, and app icons. Online links to external sources still require a network connection.
+
+Whenever a file listed in `sw.js` changes, bump `CACHE_NAME` (for example, from `nepali-calendar-v1` to `nepali-calendar-v2`) so returning users receive the updated files. Activation removes only older caches whose names start with `nepali-calendar-`.
+
 ## Limitations
 
-Tithis are calculated from the Moon's phase at Kathmandu sunrise with Astronomy Engine 2.1.19. They have not been verified against an official patro and can differ from printed calendars. The astronomy library is loaded from jsDelivr, so tithi output requires an internet connection. Years after 2083 and holidays outside 2083 are not included.
+Tithis are calculated from the Moon's phase at Kathmandu sunrise with the locally hosted Astronomy Engine 2.1.19. They have not been verified against an official patro and can differ from printed calendars. Years after 2083 and holidays outside 2083 are not included.
 
 ## Deployment
 

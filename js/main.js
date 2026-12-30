@@ -1,11 +1,23 @@
-import { bsDateFor, getYearNumbers, shiftMonth, todayInKathmandu } from "./calendar.js";
+import {
+  bsDateFor,
+  getYearNumbers,
+  isoDate,
+  shiftMonth,
+  todayInKathmandu,
+} from "./calendar.js";
 import { years } from "./data/years.js";
 import { holidayDataByYear } from "./data/holidays/index.js";
 import { findHistory } from "./history.js";
 import { setupThemeToggle } from "./theme.js";
-import { populateSelectors, renderHistory, renderMonth, renderWeekdays } from "./ui.js";
+import {
+  populateSelectors,
+  renderHistory,
+  renderMonth,
+  renderWeekdays,
+} from "./ui.js";
 
 const state = { year: getYearNumbers(years).at(-1), month: 0 };
+let lastKathmanduDay = isoDate(todayInKathmandu());
 
 function renderCurrentMonth() {
   renderMonth({
@@ -13,7 +25,7 @@ function renderCurrentMonth() {
     month: state.month,
     holidayData: holidayDataByYear[state.year] || {},
     today: todayInKathmandu(),
-    years
+    years,
   });
 }
 
@@ -37,6 +49,14 @@ function moveMonth(offset) {
   renderCurrentMonth();
 }
 
+function refreshForNewDay() {
+  const currentDay = isoDate(todayInKathmandu());
+  if (currentDay === lastKathmanduDay) return;
+  lastKathmanduDay = currentDay;
+  renderCurrentMonth();
+  showHistory();
+}
+
 async function showHistory() {
   const today = bsDateFor(todayInKathmandu(), years);
   if (!today) return;
@@ -48,17 +68,30 @@ async function showHistory() {
 setupThemeToggle();
 populateSelectors(years);
 renderWeekdays();
-document.getElementById("previous").addEventListener("click", () => moveMonth(-1));
+document
+  .getElementById("previous")
+  .addEventListener("click", () => moveMonth(-1));
 document.getElementById("next").addEventListener("click", () => moveMonth(1));
 document.getElementById("go-today").addEventListener("click", selectToday);
-document.getElementById("year-select").addEventListener("change", event => {
+document.getElementById("year-select").addEventListener("change", (event) => {
   state.year = Number(event.target.value);
   renderCurrentMonth();
 });
-document.getElementById("month-select").addEventListener("change", event => {
+document.getElementById("month-select").addEventListener("change", (event) => {
   state.month = Number(event.target.value);
   renderCurrentMonth();
 });
 
 selectToday();
 showHistory();
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshForNewDay();
+});
+window.addEventListener("pageshow", refreshForNewDay);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch((error) => {
+    console.error("Service worker registration failed:", error);
+  });
+}
