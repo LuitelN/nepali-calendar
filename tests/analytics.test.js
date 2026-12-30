@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { trackReads } from "../js/analytics.js";
+import { countUrl, trackReads } from "../js/analytics.js";
 
 function setup(t) {
   t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
@@ -81,4 +81,18 @@ test("time spent while the browser suspended the tab counts on return", t => {
   assert.equal(visitor.reads(), 0);
   visitor.comeBack();
   assert.equal(visitor.reads(), 1);
+});
+
+test("count addresses change every hour and always start before the launch", () => {
+  const launch = Date.UTC(2026, 11, 30);
+  const hour = 3600000;
+  const seen = new Set();
+  for (let index = 0; index < 30; index += 1) {
+    const url = new URL(countUrl("https://x.goatcounter.com", "/", launch + index * hour));
+    assert.equal(url.pathname, "/counter/%2F.json");
+    assert.ok(Date.parse(url.searchParams.get("start")) < launch);
+    seen.add(url.href);
+  }
+  assert.equal(seen.size, 30);
+  assert.equal(countUrl("", "/", launch), countUrl("", "/", launch + hour - 1));
 });
