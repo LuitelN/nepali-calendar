@@ -30,6 +30,9 @@ js/
   theme.js
   tithi.js
   ui.js
+  vendor/
+    nepali-theme-toggle.js
+    nepali-theme-toggle.LICENSE
   data/
     history.js
     years.js
@@ -44,6 +47,8 @@ README.md
 ```
 
 `calendar.js` contains UTC-based date conversion and navigation without DOM access. `ui.js` renders the calendar, `main.js` connects controls and data, and `tithi.js` calculates lunar tithis. Calendar names, location, and weekly holidays are in `config.js`. Year lengths and holiday entries are data modules.
+
+Theme toggle: [Nepali Theme Toggle](https://github.com/sanamhub/nepali-theme-toggle) by [Sanam Pakuwal](https://sanam.me) (MIT).
 
 ## Run locally
 
@@ -83,7 +88,13 @@ Create `js/data/holidays/<year>.js` and export a default object. Register that o
 ```js
 export default {
   "0-1": [{ name: "New Year", nameNe: "नयाँ वर्ष" }],
-  "4-13": [{ name: "Gai Jatra", nameNe: "गाईजात्रा", who: "Kathmandu Valley and Newar community" }]
+  "4-13": [
+    {
+      name: "Gai Jatra",
+      nameNe: "गाईजात्रा",
+      who: "Kathmandu Valley and Newar community",
+    },
+  ],
 };
 ```
 

@@ -1,68 +1,142 @@
 <!doctype html>
 <html lang="ne">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAF9F6">
-  <title>नेपाली पात्रो · Nepali Calendar</title>
-  <script>
-    (() => {
-      let theme;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <link rel="stylesheet" href="./css/styles.css">
-</head>
-<body>
-  <main class="page">
-    <header class="topbar">
-      <div class="brand">नेपाली पात्रो <span aria-hidden="true">·</span> Nepali Calendar</div>
-      <nav class="controls" aria-label="Calendar navigation">
-        <label class="visually-hidden" for="year-select">Bikram Sambat year</label>
-        <select id="year-select" aria-label="Bikram Sambat year"></select>
-        <label class="visually-hidden" for="month-select">Nepali month</label>
-        <select id="month-select" aria-label="Nepali month"></select>
-        <button class="nav-button" id="previous" type="button" aria-label="Previous month">‹</button>
-        <button class="today-button" id="go-today" type="button">Today</button>
-        <button class="nav-button" id="next" type="button" aria-label="Next month">›</button>
-        <button class="nav-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">◐</button>
-      </nav>
-    </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <title>नेपाली पात्रो · Nepali Calendar</title>
+    <script>
+      (function () {
+        var d = document.documentElement,
+          p;
+        try {
+          p = localStorage.getItem("theme");
+        } catch (e) {}
+        if (p !== "light" && p !== "dark" && p !== "system") p = "system";
+        var t =
+          p === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : p;
+        var a = "data-theme";
+        if (a === "class") {
+          d.classList.remove("light", "dark");
+          d.classList.add(t);
+        } else d.setAttribute(a, t);
+        d.style.colorScheme = t;
+        d.style.setProperty("--ntt-on", t === "dark" ? "1" : "0");
+        d.style.setProperty(
+          "--ntt-pick",
+          p === "light" ? "0" : p === "system" ? "1" : "2",
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand">
+          नेपाली पात्रो <span aria-hidden="true">·</span> Nepali Calendar
+        </div>
+        <nav class="controls" aria-label="Calendar navigation">
+          <label class="visually-hidden" for="year-select"
+            >Bikram Sambat year</label
+          >
+          <select id="year-select" aria-label="Bikram Sambat year"></select>
+          <label class="visually-hidden" for="month-select">Nepali month</label>
+          <select id="month-select" aria-label="Nepali month"></select>
+          <button
+            class="nav-button"
+            id="previous"
+            type="button"
+            aria-label="Previous month"
+          >
+            ‹
+          </button>
+          <button class="today-button" id="go-today" type="button">
+            Today
+          </button>
+          <button
+            class="nav-button"
+            id="next"
+            type="button"
+            aria-label="Next month"
+          >
+            ›
+          </button>
+          <nepali-theme-toggle
+            id="theme-toggle"
+            variant="button"
+            transition="circle"
+          ></nepali-theme-toggle>
+        </nav>
+      </header>
 
-    <section aria-labelledby="month-title">
-      <div class="heading">
-        <h1 id="month-title"></h1>
-        <div class="date-range" id="date-range"></div>
-      </div>
-      <div class="calendar" role="grid" aria-label="Nepali month calendar">
-        <div class="weekdays" id="weekdays" role="row"></div>
-        <div class="grid" id="calendar-grid" role="rowgroup"></div>
-      </div>
-    </section>
+      <section aria-labelledby="month-title">
+        <div class="heading">
+          <h1 id="month-title"></h1>
+          <div class="date-range" id="date-range"></div>
+        </div>
+        <div class="calendar" role="grid" aria-label="Nepali month calendar">
+          <div class="weekdays" id="weekdays" role="row"></div>
+          <div class="grid" id="calendar-grid" role="rowgroup"></div>
+        </div>
+      </section>
 
-    <section class="history-section" id="history" aria-labelledby="history-title" hidden>
-      <h2 id="history-title">नेपाली इतिहासमा आज <span lang="en">· Today in Nepali History</span></h2>
-      <p class="history-note" id="history-note">आजको मितिमा घटना भेटिएन; यसअघिको नजिकको घटना। <span lang="en">No event found for today; showing the nearest earlier date.</span></p>
-      <ul class="history-list" id="history-list"></ul>
-    </section>
+      <section
+        class="history-section"
+        id="history"
+        aria-labelledby="history-title"
+        hidden
+      >
+        <h2 id="history-title">
+          नेपाली इतिहासमा आज <span lang="en">· Today in Nepali History</span>
+        </h2>
+        <p class="history-note" id="history-note">
+          आजको मितिमा घटना भेटिएन; यसअघिको नजिकको घटना।
+          <span lang="en"
+            >No event found for today; showing the nearest earlier date.</span
+          >
+        </p>
+        <ul class="history-list" id="history-list"></ul>
+      </section>
 
-    <section class="holiday-section" aria-labelledby="holiday-title">
-      <h2 id="holiday-title"></h2>
-      <ul class="holiday-list" id="holiday-list"></ul>
-      <p class="footnote">
-        Weekend days are marked red. Dated public holidays are based on the
-        <a href="https://moha.gov.np/page/government-and-public-holidays-in-2083" target="_blank" rel="noreferrer">Ministry of Home Affairs 2083 notice</a>;
-        the list includes limited-scope holidays with a note; undated holidays in the notice are not plotted.
-        Tithis are astronomical estimates at Kathmandu sunrise, not a verified printed patro.
-      </p>
-    </section>
-  </main>
+      <section class="holiday-section" aria-labelledby="holiday-title">
+        <h2 id="holiday-title"></h2>
+        <ul class="holiday-list" id="holiday-list"></ul>
+        <p class="footnote">
+          Weekend days are marked red. Dated public holidays are based on the
+          <a
+            href="https://moha.gov.np/page/government-and-public-holidays-in-2083"
+            target="_blank"
+            rel="noreferrer"
+            >Ministry of Home Affairs 2083 notice</a
+          >; the list includes limited-scope holidays with a note; undated
+          holidays in the notice are not plotted. Tithis are astronomical
+          estimates at Kathmandu sunrise, not a verified printed patro.
+        </p>
+      </section>
+    </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-  <script type="module" src="./js/main.js"></script>
-</body>
+    <footer class="theme-credit">
+      Theme toggle:
+      <a
+        href="https://github.com/sanamhub/nepali-theme-toggle"
+        target="_blank"
+        rel="noreferrer"
+        >Nepali Theme Toggle</a
+      >
+      by
+      <a href="https://sanam.me" target="_blank" rel="noreferrer"
+        >Sanam Pakuwal</a
+      >
+      (MIT)
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script type="module" src="./js/vendor/nepali-theme-toggle.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
 </html>
