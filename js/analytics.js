@@ -1,6 +1,8 @@
 import { GOATCOUNTER_CODE } from "./config.js";
 
 const READ_MS = 5000;
+const VISIT_PATH = "/";
+const READ_PATH = "history-read";
 
 // A source opens in another tab, which this page cannot observe. A read is inferred
 // when this tab then stays hidden for READ_MS.
@@ -33,18 +35,35 @@ export function trackReads(list, onRead, page = document) {
   });
 }
 
-async function showVisitCount(site) {
+// GoatCounter can keep serving an old reply for a count URL, including "not found"
+// from before the first visit. Any start date before the site's launch gives the same
+// total, so a different one each hour asks for a fresh count.
+export function countUrl(site, path, now = Date.now()) {
+  const hour = Math.floor(now / 3600000);
+  const start = new Date(Date.UTC(2026, 10, 1 + (hour % 30)));
+  return `${site}/counter/${encodeURIComponent(path)}.json?start=${start.toISOString().slice(0, 10)}`;
+}
+
+async function fetchCount(site, path) {
+  const response = await fetch(countUrl(site, path));
+  // A path with no hits yet is a 404 with a count of "0".
+  if (!response.ok && response.status !== 404)
+    throw new Error(`GoatCounter returned ${response.status}`);
+  return (await response.json()).count;
+}
+
+async function showCounts(site) {
   try {
-    const response = await fetch(
-      `${site}/counter/${encodeURIComponent("/")}.json`,
-    );
-    if (!response.ok) return;
-    const { count } = await response.json();
-    const element = document.getElementById("visit-count");
-    element.textContent = `${count} ${count === "1" ? "visit" : "visits"} ·`;
-    element.hidden = false;
-  } catch {
-    // Blocked, offline, or public counts are off: leave the count hidden.
+    const [visits, reads] = await Promise.all([
+      fetchCount(site, VISIT_PATH),
+      fetchCount(site, READ_PATH),
+    ]);
+    document.getElementById("visit-count").textContent = visits;
+    document.getElementById("read-count").textContent = reads;
+    document.getElementById("stats").hidden = false;
+  } catch (error) {
+    // Offline, blocked by an ad blocker, or public counts are turned off.
+    console.warn("Visitor counts are unavailable:", error);
   }
 }
 
@@ -62,14 +81,16 @@ export function setupAnalytics() {
   script.crossOrigin = "anonymous";
   script.dataset.goatcounter = `${site}/count`;
   // One path for every visit; otherwise shared links with ?fbclid=… are listed separately.
-  script.dataset.goatcounterSettings = JSON.stringify({ path: "/" });
+  script.dataset.goatcounterSettings = JSON.stringify({
+    path: VISIT_PATH,
+  });
   document.head.append(script);
-  showVisitCount(site);
+  showCounts(site);
 
   // window.goatcounter is missing when an ad blocker stops the script.
   trackReads(document.getElementById("history-list"), () =>
     window.goatcounter?.count?.({
-      path: "history-read",
+      path: READ_PATH,
       title: "Read a history source",
       event: true,
     }),
