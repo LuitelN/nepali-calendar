@@ -640,7 +640,8 @@ h1 {
 }
 
 @media (max-width: 600px) {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --weekday-header-size: 11px;
   }
   .weekday-full {
@@ -652,7 +653,8 @@ h1 {
 }
 
 @media (max-width: 380px) {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --weekday-header-size: 10px;
   }
   .page {
