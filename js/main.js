@@ -19,16 +19,24 @@ import {
   renderMonth,
   renderWeekdays,
 } from "./ui.js";
-import { formatClock, formatDigits, getLanguage, setupLanguageToggle } from "./language.js";
+import {
+  formatClock,
+  formatDigits,
+  getLanguage,
+  setupLanguageToggle,
+} from "./language.js";
+import { LANGUAGES } from "./data/translations.js";
 
 const state = { year: getYearNumbers(years).at(-1), month: 0 };
 let lastKathmanduDay = isoDate(todayInKathmandu());
 
 function renderCurrentMonth() {
+  renderWeekdays(state.year);
   renderMonth({
     year: state.year,
     month: state.month,
     holidayData: holidayDataByYear[state.year] || {},
+    holidayDataAvailable: Boolean(holidayDataByYear[state.year]),
     today: todayInKathmandu(),
     years,
   });
@@ -40,9 +48,11 @@ function selectToday() {
     state.year = today.year;
     state.month = today.month;
   } else {
-    state.year = getYearNumbers(years)[0];
-    state.month = 0;
+    const lastYear = getYearNumbers(years).at(-1);
+    state.year = lastYear;
+    state.month = years[lastYear].days.length - 1;
   }
+  applyCalendarStatus();
   renderCurrentMonth();
 }
 
@@ -80,6 +90,19 @@ async function showHistory() {
   renderHistory(findHistory(historyData, today));
 }
 
+function applyCalendarStatus() {
+  const status = document.getElementById("calendar-status");
+  if (!status) return;
+  const today = todayInKathmandu();
+  const todayBs = bsDateFor(today, years);
+  if (!todayBs && today.getUTCFullYear() >= 2027) {
+    status.textContent = LANGUAGES[getLanguage()].bs2084Unavailable;
+    status.hidden = false;
+  } else {
+    status.hidden = true;
+  }
+}
+
 setupThemeToggle();
 setupLanguageToggle();
 applyStaticTranslations();
@@ -92,7 +115,8 @@ window.addEventListener("languagechange", () => {
   populateSelectors(years);
   document.getElementById("year-select").value = String(state.year);
   document.getElementById("month-select").value = String(state.month);
-  renderWeekdays();
+  renderWeekdays(state.year);
+  applyCalendarStatus();
   renderCurrentMonth();
   showHistory();
 });
@@ -114,6 +138,7 @@ document.getElementById("month-select").addEventListener("change", (event) => {
 selectToday();
 showHistory();
 tick();
+applyCalendarStatus();
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshForNewDay();

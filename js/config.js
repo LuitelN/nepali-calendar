@@ -10,7 +10,7 @@ export const MONTHS = [
   { ne: "पुष", en: "Poush" },
   { ne: "माघ", en: "Magh" },
   { ne: "फागुन", en: "Falgun" },
-  { ne: "चैत", en: "Chaitra" }
+  { ne: "चैत", en: "Chaitra" },
 ];
 
 export const WEEKDAYS = [
@@ -20,10 +20,10 @@ export const WEEKDAYS = [
   "बुधबार",
   "बिहीबार",
   "शुक्रबार",
-  "शनिबार"
+  "शनिबार",
 ];
 
-export const WEEKLY_HOLIDAYS = [0, 6];
+export const WEEKLY_HOLIDAYS = [6];
 export const TIME_ZONE = "Asia/Kathmandu";
 export const KATHMANDU = { latitude: 27.7172, longitude: 85.324 };
 
@@ -45,7 +45,7 @@ export const TITHIS = [
   "एकादशी",
   "द्वादशी",
   "त्रयोदशी",
-  "चतुर्दशी"
+  "चतुर्दशी",
 ];
 
 export const DEVANAGARI_DIGITS = "०१२३४५६७८९";
