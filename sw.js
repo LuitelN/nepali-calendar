@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepali-calendar-v9";
+const CACHE_NAME = "nepali-calendar-v10";
 const CACHE_PREFIX = "nepali-calendar-";
 const APP_ASSETS = [
   "./",
