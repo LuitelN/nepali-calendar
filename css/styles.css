@@ -643,6 +643,12 @@ h1 {
   :root {
     --weekday-header-size: 11px;
   }
+  .weekday-full {
+    display: none;
+  }
+  .weekday-short {
+    display: inline;
+  }
 }
 
 @media (max-width: 380px) {
