@@ -116,6 +116,15 @@ select {
   font-weight: 600;
 }
 
+.language-toggle {
+  min-width: 58px;
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -247,7 +256,7 @@ h1 {
 .weekday {
   padding: 13px 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 9px;
   text-align: center;
 }
 
@@ -490,6 +499,11 @@ h1 {
     top: -14px;
     right: 0;
   }
+  #language-toggle {
+    position: absolute;
+    top: -14px;
+    right: 42px;
+  }
   .controls {
     display: grid;
     grid-template-columns:
@@ -548,7 +562,7 @@ h1 {
   }
   .weekday {
     padding: 10px 2px;
-    font-size: 11px;
+    font-size: 9px;
   }
   .english-date {
     display: block;
@@ -611,7 +625,7 @@ h1 {
     padding-inline: 2px;
   }
   .weekday {
-    font-size: 10px;
+    font-size: 9px;
   }
   .bs-date {
     min-width: 28px;

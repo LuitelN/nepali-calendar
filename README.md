@@ -6,8 +6,8 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 
 ## Features
 
-- Month grids run Sunday through Saturday and use Nepali month and weekday names.
-- Year and month selectors, previous/next navigation, and a Today control.
+- Month grids run Sunday through Saturday and support English and Nepali month and weekday names.
+- Year and month selectors, previous/next navigation, and a Today control with a persistent English/Nepali language toggle.
 - Today is determined in the Asia/Kathmandu time zone, and the highlighted day changes at midnight there.
 - A live clock shows Nepal Time (GMT+5:45) with seconds, taken from the device clock.
 - Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
@@ -36,6 +36,7 @@ js/
   calendar.js
   config.js
   history.js
+  language.js
   main.js
   theme.js
   tithi.js
@@ -49,6 +50,7 @@ js/
     nepali-theme-toggle.LICENSE
   data/
     history.js
+    translations.js
     years.js
     holidays/
       index.js
