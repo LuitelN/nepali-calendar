@@ -143,22 +143,22 @@ export const LOCALIZED_MONTHS = [
 
 export const LOCALIZED_WEEKDAYS = {
   ne: [
-    "आइतबार",
-    "सोमबार",
-    "मङ्गलबार",
-    "बुधबार",
-    "बिहीबार",
-    "शुक्रबार",
-    "शनिबार",
+    { full: "आइतबार", short: "आइत" },
+    { full: "सोमबार", short: "सोम" },
+    { full: "मङ्गलबार", short: "मंगल" },
+    { full: "बुधबार", short: "बुध" },
+    { full: "बिहीबार", short: "बिहि" },
+    { full: "शुक्रबार", short: "शुक्र" },
+    { full: "शनिबार", short: "शनि" },
   ],
   en: [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
+    { full: "Sunday", short: "Sun" },
+    { full: "Monday", short: "Mon" },
+    { full: "Tuesday", short: "Tue" },
+    { full: "Wednesday", short: "Wed" },
+    { full: "Thursday", short: "Thu" },
+    { full: "Friday", short: "Fri" },
+    { full: "Saturday", short: "Sat" },
   ],
 };
 

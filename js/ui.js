@@ -98,15 +98,25 @@ export function applyStaticTranslations() {
   themeToggle?.setAttribute("dark", text.themeDark);
 }
 
-export function renderWeekdays(year = 2083) {
-  const language = getLanguage();
-  const weekdays = LOCALIZED_WEEKDAYS[language];
-  document.getElementById("weekdays").innerHTML = weekdays
+export function renderWeekdayHeader(container, names, year = 2083) {
+  container.innerHTML = names
     .map((day, index) => {
       const isWeeklyHoliday = index === 6 || (year >= 2083 && index === 0);
-      return `<div class="weekday${isWeeklyHoliday ? " weekend" : ""}" role="columnheader">${day}</div>`;
+      return `<div class="weekday${isWeeklyHoliday ? " weekend" : ""}" role="columnheader" aria-label="${day.full}">
+        <span class="weekday-full" aria-hidden="true">${day.full}</span>
+        <span class="weekday-short" aria-hidden="true">${day.short}</span>
+      </div>`;
     })
     .join("");
+}
+
+export function renderWeekdays(year = 2083) {
+  const language = getLanguage();
+  renderWeekdayHeader(
+    document.getElementById("weekdays"),
+    LOCALIZED_WEEKDAYS[language],
+    year,
+  );
 }
 
 export function renderMonth({

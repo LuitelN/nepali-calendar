@@ -650,3 +650,7 @@ h1 {
     font-size: 18px;
   }
 }
+
+.weekday-short {
+  display: none;
+}

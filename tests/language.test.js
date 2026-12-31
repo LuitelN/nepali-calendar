@@ -21,8 +21,10 @@ test("Devanagari digits convert digits but preserve punctuation", () => {
 test("both languages have month and weekday translations", () => {
   assert.equal(LOCALIZED_MONTHS[0].ne, "बैशाख");
   assert.equal(LOCALIZED_MONTHS[0].en, "Baisakh");
-  assert.equal(LOCALIZED_WEEKDAYS.ne[0], "आइतबार");
-  assert.equal(LOCALIZED_WEEKDAYS.en[0], "Sunday");
+  assert.equal(LOCALIZED_WEEKDAYS.ne[0].full, "आइतबार");
+  assert.equal(LOCALIZED_WEEKDAYS.ne[0].short, "आइत");
+  assert.equal(LOCALIZED_WEEKDAYS.en[0].full, "Sunday");
+  assert.equal(LOCALIZED_WEEKDAYS.en[0].short, "Sun");
 });
 
 test("Nepali browser language is used as the default", () => {
