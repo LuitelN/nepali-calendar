@@ -77,6 +77,31 @@
         </nav>
       </header>
 
+      <aside
+        class="install-reminder"
+        id="install-reminder"
+        aria-label="Add Nepali Calendar to your home screen"
+        hidden
+      >
+        <div class="install-reminder-copy">
+          <strong id="install-reminder-title"></strong>
+          <p id="install-reminder-message"></p>
+        </div>
+        <div class="install-reminder-actions">
+          <button
+            class="install-button"
+            id="install-action"
+            type="button"
+            hidden
+          >
+            Install
+          </button>
+          <button class="dismiss-button" id="install-dismiss" type="button">
+            Dismiss
+          </button>
+        </div>
+      </aside>
+
       <section aria-labelledby="month-title">
         <div class="heading">
           <h1 id="month-title"></h1>

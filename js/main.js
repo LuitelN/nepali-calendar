@@ -10,6 +10,7 @@ import {
 import { years } from "./data/years.js";
 import { holidayDataByYear } from "./data/holidays/index.js";
 import { findHistory } from "./history.js";
+import { setupInstallReminder } from "./install-reminder.js";
 import { setupThemeToggle } from "./theme.js";
 import {
   populateSelectors,
@@ -75,6 +76,7 @@ async function showHistory() {
 }
 
 setupThemeToggle();
+setupInstallReminder();
 populateSelectors(years);
 renderWeekdays();
 document
