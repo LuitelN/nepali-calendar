@@ -1,4 +1,5 @@
 import { GOATCOUNTER_CODE } from "./config.js";
+import { formatDigits, getLanguage } from "./language.js";
 
 const READ_MS = 5000;
 const VISIT_PATH = "/";
@@ -58,8 +59,15 @@ async function showCounts(site) {
       fetchCount(site, VISIT_PATH),
       fetchCount(site, READ_PATH),
     ]);
-    document.getElementById("visit-count").textContent = visits;
-    document.getElementById("read-count").textContent = reads;
+    const language = getLanguage();
+    document.getElementById("visit-count").textContent = formatDigits(
+      visits,
+      language,
+    );
+    document.getElementById("read-count").textContent = formatDigits(
+      reads,
+      language,
+    );
     document.getElementById("stats").hidden = false;
   } catch (error) {
     // Offline, blocked by an ad blocker, or public counts are turned off.
@@ -86,6 +94,16 @@ export function setupAnalytics() {
   });
   document.head.append(script);
   showCounts(site);
+  window.addEventListener("languagechange", () => {
+    for (const id of ["visit-count", "read-count"]) {
+      const node = document.getElementById(id);
+      if (!node?.textContent) continue;
+      const western = String(node.textContent).replace(/[०-९]/g, (digit) =>
+        String("०१२३४५६७८९".indexOf(digit)),
+      );
+      node.textContent = formatDigits(western, getLanguage());
+    }
+  });
 
   // window.goatcounter is missing when an ad blocker stops the script.
   trackReads(document.getElementById("history-list"), () =>

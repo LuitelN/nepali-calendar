@@ -7,7 +7,22 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <title>नेपाली पात्रो · Nepali Calendar</title>
+    <title>नेपाली पात्रो</title>
+    <script>
+      (function () {
+        var language;
+        try {
+          language = localStorage.getItem("language");
+        } catch (e) {}
+        if (language !== "ne" && language !== "en") {
+          language = /^ne/i.test(navigator.language || "") ? "ne" : "en";
+        }
+        document.documentElement.lang = language;
+        document.documentElement.dataset.language = language;
+        document.title =
+          language === "ne" ? "नेपाली पात्रो" : "Nepali Calendar";
+      })();
+    </script>
     <script>
       (function () {
         var d = document.documentElement,
@@ -40,15 +55,19 @@
   <body>
     <main class="page">
       <header class="topbar">
-        <div class="brand">
-          नेपाली पात्रो <span aria-hidden="true">·</span> Nepali Calendar
-        </div>
-        <nav class="controls" aria-label="Calendar navigation">
-          <label class="visually-hidden" for="year-select"
+        <div class="brand" id="brand">नेपाली पात्रो</div>
+        <nav
+          class="controls"
+          id="calendar-controls"
+          aria-label="Calendar navigation"
+        >
+          <label class="visually-hidden" id="year-label" for="year-select"
             >Bikram Sambat year</label
           >
           <select id="year-select" aria-label="Bikram Sambat year"></select>
-          <label class="visually-hidden" for="month-select">Nepali month</label>
+          <label class="visually-hidden" id="month-label" for="month-select"
+            >Nepali month</label
+          >
           <select id="month-select" aria-label="Nepali month"></select>
           <button
             class="nav-button"
@@ -68,6 +87,15 @@
             aria-label="Next month"
           >
             ›
+          </button>
+          <button
+            class="language-toggle"
+            id="language-toggle"
+            type="button"
+            aria-label="Switch to Nepali"
+            title="नेपालीमा बदल्नुहोस्"
+          >
+            ने | EN
           </button>
           <nepali-theme-toggle
             id="theme-toggle"
@@ -108,7 +136,9 @@
           <div class="heading-aside">
             <div class="clock">
               <span class="clock-time" id="clock"></span>
-              <span class="clock-label">नेपाल समय · GMT+5:45</span>
+              <span class="clock-label" id="clock-label"
+                >नेपाल समय · GMT+5:45</span
+              >
             </div>
             <div class="date-range" id="date-range"></div>
           </div>
@@ -121,11 +151,11 @@
 
       <dl class="stats" id="stats" hidden>
         <div>
-          <dt>भ्रमण <span lang="en">· Visits</span></dt>
+          <dt id="visits-label">भ्रमण</dt>
           <dd id="visit-count"></dd>
         </div>
         <div>
-          <dt>इतिहास पढिएको <span lang="en">· History reads</span></dt>
+          <dt id="history-reads-label">इतिहास पढिएको</dt>
           <dd id="read-count"></dd>
         </div>
       </dl>
@@ -136,14 +166,9 @@
         aria-labelledby="history-title"
         hidden
       >
-        <h2 id="history-title">
-          नेपाली इतिहासमा आज <span lang="en">· Today in Nepali History</span>
-        </h2>
+        <h2 id="history-title">नेपाली इतिहासमा आज</h2>
         <p class="history-note" id="history-note">
           आजको मितिमा घटना भेटिएन; यसअघिको नजिकको घटना।
-          <span lang="en"
-            >No event found for today; showing the nearest earlier date.</span
-          >
         </p>
         <ul class="history-list" id="history-list"></ul>
       </section>
@@ -151,29 +176,35 @@
       <section class="holiday-section" aria-labelledby="holiday-title">
         <h2 id="holiday-title"></h2>
         <ul class="holiday-list" id="holiday-list"></ul>
-        <p class="footnote">
-          Weekend days are marked red. Dated public holidays are based on the
+        <p class="footnote" id="holiday-footnote">
+          <span id="holiday-footnote-prefix"
+            >सप्ताहन्तका दिनहरू रातोले चिन्हित छन्। मिति आधारित सरकारी
+            बिदाहरू</span
+          >
           <a
+            id="ministry-notice-link"
             href="https://moha.gov.np/page/government-and-public-holidays-in-2083"
             target="_blank"
             rel="noreferrer"
-            >Ministry of Home Affairs 2083 notice</a
-          >; the list includes limited-scope holidays with a note; undated
-          holidays in the notice are not plotted. Tithis are astronomical
-          estimates at Kathmandu sunrise, not a verified printed patro.
+            >गृह मन्त्रालयको २०८३ सूचनामा</a
+          ><span id="holiday-footnote-middle"
+            >आधारित छन्; सूचीमा सीमित क्षेत्रका बिदाहरूको टिप्पणी छ; सूचनाका
+            मितिविहीन बिदाहरू राखिएका छैनन्। तिथिहरू काठमाडौंको सूर्योदयमा गणना
+            गरिएको खगोलीय अनुमान हुन्, प्रमाणित छापिएको पात्रो होइन।</span
+          >
         </p>
       </section>
     </main>
 
     <footer class="theme-credit">
-      Theme toggle:
+      <span id="theme-credit-label">थिम टगल:</span>
       <a
         href="https://github.com/sanamhub/nepali-theme-toggle"
         target="_blank"
         rel="noreferrer"
         >Nepali Theme Toggle</a
       >
-      by
+      <span id="theme-credit-by">द्वारा</span>
       <a href="https://sanam.me" target="_blank" rel="noreferrer"
         >Sanam Pakuwal</a
       >
