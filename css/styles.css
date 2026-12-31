@@ -12,8 +12,11 @@
   --header: #fdfcf9;
   --empty: #fdfcfb;
   --today: #f5f7fc;
+  --weekday-header-text: #292b2e;
+  --weekday-header-weekend: #c33b35;
+  --weekday-header-size: 9px;
+  --weekday-header-weight: 400;
   --note: #8a8d91;
-  --link: #526e9e;
 }
 
 :root[data-theme="dark"] {
@@ -29,6 +32,10 @@
   --header: #1b1d1f;
   --empty: #1b1d1f;
   --today: #232a37;
+  --weekday-header-text: #e6e4df;
+  --weekday-header-weekend: #f0857e;
+  --weekday-header-size: 9px;
+  --weekday-header-weight: 400;
   --note: #93969b;
   --link: #9ab6e8;
 }
