@@ -17,7 +17,7 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 - A dark mode toggle that follows the system setting until used, then remembers the choice.
 - "Today in Nepali History" shows events from the same BS month and day, in Nepali and English.
 - Optional, cookie-free analytics count visits and history sources read, and show both numbers below the calendar.
-- The calendar supports BS 2059 through BS 2083.
+- The calendar supports BS 1990 through BS 2083. BS 2084 is not included until its data is available.
 
 ## Project structure
 
@@ -92,9 +92,9 @@ Node.js with ES module and `node:test` support is required.
 Add a property to `js/data/years.js` using the BS year as its key:
 
 ```js
-2084: {
-  newYear: "2027-04-14",
-  days: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30]
+2083: {
+  newYear: "2026-04-14",
+  days: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30]
 }
 ```
 
@@ -122,6 +122,8 @@ The `who` field is optional. Its presence labels the holiday as limited-scope in
 ## Data sources and validation
 
 Month lengths were taken from the maintained [`@sbmdkl/nepali-date-converter` dataset](https://github.com/sbmdkl/nepali-date-converter/blob/143121857b31822ddbc8bf50cdd918b79e267a96/src/config.ts) and compared year by year for 2059–2083 with [`@remotemerge/nepali-date-converter`](https://github.com/remotemerge/nepali-date-converter/blob/a06a9d8636006d535e1ccd2c87087f511f3034bc/src/years.ts). The two tables have no month-length differences in that range. The English start dates are derived from those lengths, anchored at 1 Baisakh 2083 = 2026-04-14, as listed in the [Ministry of Home Affairs 2083 holiday notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Every year's end was checked against the following year's start; the 2083 data ends at the expected 2084 start, 2027-04-14.
+
+The new starts for BS 1990–2058 were derived backwards from the 2059 anchor using the same sbmdkl month-length dataset, with 1 Baisakh 1990 set to 1933-04-13. Sources differ for BS 1991 and 1998, so those year boundaries should be checked against a printed patro before relying on exact dates.
 
 The 2083 holiday file is based on the [Ministry of Home Affairs notice](https://moha.gov.np/page/government-and-public-holidays-in-2083). Undated holidays in that notice are not assigned dates here.
 
@@ -168,7 +170,7 @@ Sources open on other websites, where reading time cannot be measured. A read is
 
 ## Limitations
 
-Tithis are calculated from the Moon's phase at Kathmandu sunrise with the locally hosted Astronomy Engine 2.1.19. They have not been verified against an official patro and can differ from printed calendars. Years after 2083 and holidays outside 2083 are not included.
+Tithis are calculated from the Moon's phase at Kathmandu sunrise with the locally hosted Astronomy Engine 2.1.19. They have not been verified against an official patro and can differ from printed calendars. Only BS 1990 through 2083 is included; BS 2084 and holidays outside the available 2083 data are not included.
 
 ## Deployment
 

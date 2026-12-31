@@ -98,18 +98,25 @@ export function applyStaticTranslations() {
   themeToggle?.setAttribute("dark", text.themeDark);
 }
 
-export function renderWeekdays() {
+export function renderWeekdays(year = 2083) {
   const language = getLanguage();
   const weekdays = LOCALIZED_WEEKDAYS[language];
   document.getElementById("weekdays").innerHTML = weekdays
-    .map(
-      (day, index) =>
-        `<div class="weekday${WEEKLY_HOLIDAYS.includes(index) ? " weekend" : ""}" role="columnheader">${day}</div>`,
-    )
+    .map((day, index) => {
+      const isWeeklyHoliday = index === 6 || (year >= 2083 && index === 0);
+      return `<div class="weekday${isWeeklyHoliday ? " weekend" : ""}" role="columnheader">${day}</div>`;
+    })
     .join("");
 }
 
-export function renderMonth({ year, month, holidayData, today, years }) {
+export function renderMonth({
+  year,
+  month,
+  holidayData,
+  holidayDataAvailable = true,
+  today,
+  years,
+}) {
   const language = getLanguage();
   const text = LANGUAGES[language];
   const data = years[year];
@@ -149,7 +156,8 @@ export function renderMonth({ year, month, holidayData, today, years }) {
   for (let day = 1; day <= data.days[month]; day += 1) {
     const date = englishDateFor(year, month, day, years);
     const entries = holidayData[`${month}-${day}`] || [];
-    const weekend = WEEKLY_HOLIDAYS.includes(date.getUTCDay());
+    const weekend =
+      date.getUTCDay() === 6 || (year >= 2083 && date.getUTCDay() === 0);
     const isToday = isoDate(date) === todayIso;
     const classes = ["day"];
     if (weekend) classes.push("weekend");
@@ -183,11 +191,11 @@ export function renderMonth({ year, month, holidayData, today, years }) {
     );
   }
   grid.innerHTML = cells.join("");
-  renderHolidayList(holidayData, month, year);
+  renderHolidayList(holidayData, month, year, holidayDataAvailable);
   updateNavigation(year, month, years);
 }
 
-function renderHolidayList(holidayData, month, year) {
+function renderHolidayList(holidayData, month, year, holidayDataAvailable) {
   const language = getLanguage();
   const text = LANGUAGES[language];
   const entries = holidayEntries(holidayData, month);
@@ -203,7 +211,7 @@ function renderHolidayList(holidayData, month, year) {
           );
         })
         .join("")
-    : `<li>${text.noHolidays}</li>`;
+    : `<li>${holidayDataAvailable ? text.noHolidays : text.noHolidayData}</li>`;
 }
 
 export function renderHistory(history) {
