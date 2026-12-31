@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepali-calendar-v7";
+const CACHE_NAME = "nepali-calendar-v8";
 const CACHE_PREFIX = "nepali-calendar-";
 const APP_ASSETS = [
   "./",
@@ -10,6 +10,7 @@ const APP_ASSETS = [
   "./js/analytics.js",
   "./js/config.js",
   "./js/history.js",
+  "./js/install-reminder.js",
   "./js/main.js",
   "./js/theme.js",
   "./js/tithi.js",
