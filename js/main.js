@@ -4,6 +4,7 @@ import {
   getYearNumbers,
   isoDate,
   shiftMonth,
+  timeInKathmandu,
   todayInKathmandu,
 } from "./calendar.js";
 import { years } from "./data/years.js";
@@ -59,6 +60,13 @@ function refreshForNewDay() {
   showHistory();
 }
 
+function tick() {
+  document.getElementById("clock").textContent = timeInKathmandu();
+  refreshForNewDay();
+  // Wait for the next whole second so the clock does not drift.
+  setTimeout(tick, 1000 - (Date.now() % 1000));
+}
+
 async function showHistory() {
   const today = bsDateFor(todayInKathmandu(), years);
   if (!today) return;
@@ -87,6 +95,7 @@ document.getElementById("month-select").addEventListener("change", (event) => {
 
 selectToday();
 showHistory();
+tick();
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshForNewDay();

@@ -8,14 +8,15 @@ This project is a small, static Bikram Sambat calendar. It displays Nepali dates
 
 - Month grids run Sunday through Saturday and use Nepali month and weekday names.
 - Year and month selectors, previous/next navigation, and a Today control.
-- Today is determined in the Asia/Kathmandu time zone.
+- Today is determined in the Asia/Kathmandu time zone, and the highlighted day changes at midnight there.
+- A live clock shows Nepal Time (GMT+5:45) with seconds, taken from the device clock.
 - Weekly holidays are configurable; Saturdays and Sundays are marked red by default.
 - Dated 2083 BS government holidays are listed by month. Limited-scope holidays include an applicability note.
 - Tithis are calculated for Kathmandu sunrise using Astronomy Engine.
 - The app shell, calendar data, theme toggle, and astronomy runtime are available offline after the first visit.
 - A dark mode toggle that follows the system setting until used, then remembers the choice.
 - "Today in Nepali History" shows events from the same BS month and day, in Nepali and English.
-- Optional, cookie-free analytics count visits and history sources read, and show the number of visits in the footer.
+- Optional, cookie-free analytics count visits and history sources read, and show both numbers below the calendar.
 - The calendar supports BS 2059 through BS 2083.
 
 ## Project structure
@@ -150,7 +151,9 @@ Analytics use [GoatCounter](https://www.goatcounter.com), which sets no cookies.
 export const GOATCOUNTER_CODE = "mysite"; // for mysite.goatcounter.com
 ```
 
-To show the number of visits in the footer, also turn on "Allow adding visitor counts on your website" in the GoatCounter settings. The number is public and can be up to four hours old. It stays hidden until there is a count to show.
+To show both numbers below the calendar, also turn on "Allow adding visitor counts on your website" in the GoatCounter settings. The numbers are public and refresh about once an hour. They stay hidden when GoatCounter cannot be reached; the browser console then says why.
+
+GoatCounter caches each count address for hours, and can keep returning "not found" for a page that was asked about before its first visit. `countUrl` in `js/analytics.js` therefore changes the `start` date in the address every hour. Every date it uses is before the site launched, so the totals are complete.
 
 The dashboard lists two rows:
 

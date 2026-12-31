@@ -2,6 +2,12 @@ import { TIME_ZONE } from "./config.js";
 import { years } from "./data/years.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const TIME_FORMAT = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIME_ZONE,
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit"
+});
 
 function parseIsoDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -98,6 +104,10 @@ export function todayInKathmandu(now = new Date()) {
   }).formatToParts(now);
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return new Date(Date.UTC(Number(values.year), Number(values.month) - 1, Number(values.day)));
+}
+
+export function timeInKathmandu(now = new Date()) {
+  return TIME_FORMAT.format(now);
 }
 
 export function isoDate(date) {

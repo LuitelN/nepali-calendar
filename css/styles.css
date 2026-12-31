@@ -203,11 +203,27 @@ h1 {
   letter-spacing: -0.035em;
 }
 
-.date-range {
-  color: var(--muted);
-  font-size: 14px;
+.heading-aside {
   padding-bottom: 5px;
+  color: var(--muted);
   text-align: right;
+}
+
+.clock-time {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.date-range {
+  margin-top: 2px;
+  font-size: 14px;
 }
 
 .calendar {
@@ -317,6 +333,44 @@ h1 {
 
 .holiday-label.limited {
   color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 16px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.stats[hidden] {
+  display: none;
+}
+
+.stats div {
+  display: flex;
+  flex-flow: row-reverse wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 8px;
+  padding: 12px 10px;
+}
+
+.stats div + div {
+  border-left: 1px solid var(--line);
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .history-section,
@@ -458,7 +512,6 @@ h1 {
     padding-inline: 5px;
   }
   .heading {
-    display: block;
     margin-bottom: 16px;
   }
   .install-reminder {
@@ -474,10 +527,19 @@ h1 {
   .dismiss-button {
     padding-inline: 8px;
   }
+  .heading-aside {
+    padding: 0;
+  }
+  .clock-label {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+  }
   .date-range {
     margin-top: 4px;
     padding: 0;
     text-align: left;
+    font-size: 12px;
   }
   .day {
     min-height: 86px;
@@ -514,6 +576,14 @@ h1 {
   .holiday-list {
     grid-template-columns: 1fr;
     gap: 5px;
+  }
+  .stats div {
+    flex-flow: column-reverse;
+    align-items: center;
+  }
+  .stats dt {
+    font-size: 11px;
+    text-align: center;
   }
   .history-section h2,
   .holiday-section h2 {
