@@ -1,3 +1,6 @@
+import { LANGUAGES } from "./data/translations.js";
+import { getLanguage } from "./language.js";
+
 const SEEN_KEY = "install-reminder-seen";
 const STANDALONE_QUERY = "(display-mode: standalone)";
 const IN_APP_BROWSER =
@@ -60,17 +63,21 @@ export function setupInstallReminder({
     banner.hidden = true;
     deferredPrompt = null;
   };
+  let lastInAppBrowser = false;
   const show = (isInAppBrowser = false) => {
     if (isInstalled(windowRef, navigatorRef)) return;
-    title.textContent = "Add Nepali Calendar to your home screen?";
+    lastInAppBrowser = isInAppBrowser;
+    const text = LANGUAGES[getLanguage()];
+    title.textContent = text.reminderTitle;
+    installButton.textContent = text.reminderInstall;
+    dismissButton.textContent = text.reminderDismiss;
     if (android) {
-      message.textContent =
-        "Install the calendar for quick access from your home screen.";
+      message.textContent = text.reminderAndroid;
       installButton.hidden = false;
     } else {
       message.textContent = isInAppBrowser
-        ? "This in-app browser cannot add the calendar. Open this page in Safari, then tap Share > Add to Home Screen."
-        : "In Safari, tap Share > Add to Home Screen to keep the calendar handy.";
+        ? text.reminderInApp
+        : text.reminderIOS;
       installButton.hidden = true;
     }
     banner.hidden = false;
@@ -100,5 +107,9 @@ export function setupInstallReminder({
     event.preventDefault();
     deferredPrompt = event;
     show();
+  });
+
+  windowRef.addEventListener?.("languagechange", () => {
+    if (!banner.hidden) show(lastInAppBrowser);
   });
 }

@@ -13,11 +13,13 @@ import { findHistory } from "./history.js";
 import { setupInstallReminder } from "./install-reminder.js";
 import { setupThemeToggle } from "./theme.js";
 import {
+  applyStaticTranslations,
   populateSelectors,
   renderHistory,
   renderMonth,
   renderWeekdays,
 } from "./ui.js";
+import { formatClock, formatDigits, getLanguage, setupLanguageToggle } from "./language.js";
 
 const state = { year: getYearNumbers(years).at(-1), month: 0 };
 let lastKathmanduDay = isoDate(todayInKathmandu());
@@ -61,7 +63,10 @@ function refreshForNewDay() {
 }
 
 function tick() {
-  document.getElementById("clock").textContent = timeInKathmandu();
+  document.getElementById("clock").textContent = formatClock(
+    timeInKathmandu(),
+    getLanguage(),
+  );
   refreshForNewDay();
   // Wait for the next whole second so the clock does not drift.
   setTimeout(tick, 1000 - (Date.now() % 1000));
@@ -76,9 +81,22 @@ async function showHistory() {
 }
 
 setupThemeToggle();
+setupLanguageToggle();
+applyStaticTranslations();
 setupInstallReminder();
 populateSelectors(years);
 renderWeekdays();
+
+window.addEventListener("languagechange", () => {
+  applyStaticTranslations();
+  populateSelectors(years);
+  document.getElementById("year-select").value = String(state.year);
+  document.getElementById("month-select").value = String(state.month);
+  renderWeekdays();
+  renderCurrentMonth();
+  showHistory();
+});
+
 document
   .getElementById("previous")
   .addEventListener("click", () => moveMonth(-1));
