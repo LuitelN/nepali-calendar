@@ -489,6 +489,14 @@ h1 {
   display: none;
 }
 
+.weekday-full {
+  display: inline;
+}
+
+.weekday-short {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .topbar {
     align-items: flex-start;
@@ -580,7 +588,7 @@ h1 {
   }
   .weekday {
     padding: 10px 2px;
-    font-size: 9px;
+    font-size: var(--weekday-header-size);
   }
   .english-date {
     display: block;
@@ -631,7 +639,16 @@ h1 {
   }
 }
 
+@media (max-width: 600px) {
+  :root {
+    --weekday-header-size: 11px;
+  }
+}
+
 @media (max-width: 380px) {
+  :root {
+    --weekday-header-size: 10px;
+  }
   .page {
     width: calc(100% - 16px);
   }
@@ -643,15 +660,11 @@ h1 {
     padding-inline: 2px;
   }
   .weekday {
-    font-size: 9px;
+    font-size: var(--weekday-header-size);
   }
   .bs-date {
     min-width: 28px;
     min-height: 28px;
     font-size: 18px;
   }
-}
-
-.weekday-short {
-  display: none;
 }
