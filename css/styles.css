@@ -14,8 +14,8 @@
   --today: #f5f7fc;
   --weekday-header-text: #292b2e;
   --weekday-header-weekend: #c33b35;
-  --weekday-header-size: 9px;
-  --weekday-header-weight: 400;
+  --weekday-header-size: 14px;
+  --weekday-header-weight: 700;
   --note: #8a8d91;
 }
 
@@ -34,8 +34,8 @@
   --today: #232a37;
   --weekday-header-text: #e6e4df;
   --weekday-header-weekend: #f0857e;
-  --weekday-header-size: 9px;
-  --weekday-header-weight: 400;
+  --weekday-header-size: 14px;
+  --weekday-header-weight: 700;
   --note: #93969b;
   --link: #9ab6e8;
 }
@@ -262,13 +262,14 @@ h1 {
 
 .weekday {
   padding: 13px 10px;
-  color: var(--muted);
-  font-size: 9px;
+  color: var(--weekday-header-text);
+  font-size: var(--weekday-header-size);
+  font-weight: var(--weekday-header-weight);
   text-align: center;
 }
 
 .weekday.weekend {
-  color: var(--red);
+  color: var(--weekday-header-weekend);
 }
 
 .day {
